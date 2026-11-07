@@ -1,0 +1,56 @@
+(c) 2010 GildoSoft. All rights reserved.
+web: http://g1ld0.is-a-geek.net or  http://www.g1ld0.it
+email: mm@g1ld0.it
+
+LICENSE AGREEMENT
+1. OVERVIEW. These license terms permit installation and use 
+   of one copy of the software on one device, along with other 
+   rights, all as described below.
+2. INSTALLATION AND USE RIGHTS. Before you use the software 
+   under a license, you must assign that license to one device.
+   That device is the licensed device.  A hardware partition
+   or blade is considered to be a separate device.
+   a. Licensed Device. You may install and use one copy of the
+      software on the licensed device.
+   b. Separation of Components. The components of the software 
+      are licensed as a single unit.  You may not separate the
+      components and install them on different devices.
+3. MANDATORY ACTIVATION. Activation associates the use of the 
+   software with a specific device.
+   During activation, the software will send information about 
+   the software and the device to my server. 
+   This information includes the version, the license version,
+   language and the product ID of the software, Internet protocol
+   address of the device and information derived from the 
+   hardware configuration. 
+   BY USING THE SOFTWARE, YOU CONSENT TO THE TRANSMISSION
+   OF THIS INFORMATION. 
+   After the time recommended for activation expires, your rights
+   to use the software will be limited until the software is
+   activated. This is to prevent its unlicensed use. 
+   Software activation is automatically performed if you have an
+   Internet connection.
+   Some changes to your computer components or the software may
+   require you to reactivate the software. 
+   THE SOFTWARE WILL REMIND YOU TO ACTIVATE UNTIL YOU DO.
+4. UPDATES.
+   If available you may obtain updates or upgrades for the at:
+   http://g1ld0.is-a-geek.net  or http://www.g1ld0.it
+5. SCOPE OF LICENSE. The software is licensed, not sold.
+   This agreement only gives you some rights to use the software.
+   All other rights are reserved. 
+   In doing so, you must comply with any technical limitations in
+   the software that only allow you to use it in certain ways. 
+   You may not:
+   a. work around any technical limitations in the software;
+   b. reverse engineer, decompile or disassemble the software,
+      except and only to the extent that applicable law expressly 
+      permits, despite this limitation;
+   c. make more copies of the software than specified in this
+      agreement or allowed by applicable law, despite this limitation;
+   d. publish the software for others to copy;
+   e. use the software in any way that is against the law;
+   f. rent, lease or lend the software; or
+   g. use the software for commercial software hosting services.
+6. NOT FOR RESALE SOFTWARE. 
+   You may not sell this software to someone else.
