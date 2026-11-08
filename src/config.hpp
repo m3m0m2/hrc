@@ -12,15 +12,12 @@
 class Config
 {
   wxConfig* m_cfg;
-  bool valid_id(wxString& s);
   bool m_reg;
 public:
   Config();
   bool is_reg();
   bool has_conf();
-  wxString get_id();
   void set_code(wxString& code);
-  bool match();
   wxConfig* get_cfg();
 };
 
