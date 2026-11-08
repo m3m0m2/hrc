@@ -40,7 +40,7 @@
 // xxd -i
 #include "license.h"  /* defines license_txt */
 
-#include "socket.hpp"  /* defines license_txt */
+//#include "socket.hpp"  /* defines license_txt */
 
 
 
@@ -155,6 +155,8 @@ public:
       }
       wxString user=m_user->GetValue();
       wxString key=m_cfg->get_id();
+#if 0
+// DISABLE network registration
       Socket sock(user,key);
       //Socket sock(m_user->GetValue(),m_cfg->get_id());
       //Socket sock
@@ -168,6 +170,7 @@ public:
       wxMessageBox(_T("License succesfully registered"),_T("Success"),
                    wxOK,this);
       m_cfg->set_code(sock.m_code);
+#endif
     }
   }
 private:

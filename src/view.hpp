@@ -25,6 +25,7 @@ private:
   float m_translate;	//4D mouse wheel
   bool m_cover;	//4D open outer layer
 
+  wxGLContext context;
   HRC& m_cube;
   int_vector m_view;	//size=n, 0 means not assigned coor. + or - l means assigned coord
   int m_margin;		//canvas margins (to display text, axis)

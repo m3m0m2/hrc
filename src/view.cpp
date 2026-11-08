@@ -203,20 +203,20 @@ void View::set_rot(Rotation* rot)
 }
 
 
-
-
-
-
-
-//int gl_flags[] = {WX_GL_RGBA, WX_GL_DOUBLEBUFFER, WX_GL_DEPTH_SIZE, 16, 0};
-//int gl_flags[] = {WX_GL_RGBA, WX_GL_DOUBLEBUFFER, WX_GL_DEPTH_SIZE, 16, WX_GL_MIN_RED,8,WX_GL_MIN_GREEN,8,WX_GL_MIN_BLUE,8,WX_GL_MIN_ALPHA,8,0};
-//int gl_flags[] = {WX_GL_RGBA, WX_GL_DOUBLEBUFFER, WX_GL_DEPTH_SIZE, 16, WX_GL_MIN_RED,8,WX_GL_MIN_GREEN,8,WX_GL_MIN_BLUE,8,WX_GL_MIN_ALPHA,8, WX_GL_MIN_ACCUM_RED,8,WX_GL_MIN_ACCUM_GREEN,8,WX_GL_MIN_ACCUM_BLUE,8,WX_GL_MIN_ACCUM_ALPHA,8,0};
-int gl_flags[] = {WX_GL_RGBA, WX_GL_DOUBLEBUFFER, WX_GL_DEPTH_SIZE, 16,
-WX_GL_MIN_RED,8,WX_GL_MIN_GREEN,8,WX_GL_MIN_BLUE,8,WX_GL_MIN_ALPHA,8, 0};
-//WX_GL_MIN_ACCUM_RED,4,WX_GL_MIN_ACCUM_GREEN,4,WX_GL_MIN_ACCUM_BLUE,4,0};
+wxGLAttributes createWxAttribs()
+{
+    wxGLAttributes attribs = wxGLAttributes().Defaults();
+    attribs.RGBA();
+    attribs.DoubleBuffer();
+    attribs.Depth(16);
+    attribs.MinRGBA(8,8,8,8);
+    attribs.EndList();
+    return attribs;
+}
 
 View::View(wxWindow* parent,HRC& cube,int_vector& view)
-  :wxGLCanvas(parent, wxID_ANY,  wxDefaultPosition, wxDefaultSize, 0, wxT("GLCanvas"), gl_flags),
+  : wxGLCanvas(parent, createWxAttribs(), wxID_ANY,  wxDefaultPosition, wxDefaultSize, 0, wxT("GLCanvas")),
+    context(this),
    m_cube(cube),m_view()
 {
   int i;
@@ -315,7 +315,7 @@ void View::zoom(bool bigger)
   if(m_pixel>max_pixel)m_pixel=max_pixel;
   if(m_pixel<min_pixel)m_pixel=min_pixel;
   Layout();
-  SetCurrent();
+  SetCurrent(context);
   Refresh();
 //  Refresh(false);
 //  this->Refresh();
@@ -325,7 +325,8 @@ void View::zoom(bool bigger)
 
 void View::resized(wxSizeEvent& evt)
 {
-    wxGLCanvas::OnSize(evt);
+    // TODO: fix, removed for now
+    //wxGLCanvas::OnSize(evt);
     Layout();
 ///    Refresh();
 }
@@ -418,8 +419,7 @@ void View::render( wxPaintEvent& evt )
 {
     if(!IsShown()) return;
 
-    //wxGLCanvas::SetCurrent();
-    SetCurrent();
+    SetCurrent(context);
 
     wxPaintDC(this); // only to be used in paint events. use wxClientDC to paint outside the paint event
 
