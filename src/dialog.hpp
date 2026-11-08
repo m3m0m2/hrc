@@ -36,10 +36,8 @@ private:
 
 class DlgNewView: public wxDialog
 {
-//  std::vector<wxComboBox*> m_coord;
   std::vector<Combo*> m_coord;
 
-//  void update_val(wxSpinEvent& ev);
   wxButton* m_btnok;
   int m_n;
   int m_l;
@@ -92,7 +90,6 @@ class MainFrame;
 
 class DlgSettings: public wxDialog
 {
-//  wxWindow* m_parent;
   MainFrame* m_parent;
   wxSpinCtrl* m_frame_width,* m_frame_height,* m_view_cols,* m_nshuf,* m_time_shuf,* m_time_rot;
   bool m_loading;
@@ -102,11 +99,9 @@ public:
   {
     ID_FRAME_WIDTH=1,ID_FRAME_HEIGHT,ID_VIEW_COLS,ID_NSHUF,ID_TIME_SHUF,ID_TIME_ROT
   };
-//  DlgSettings(wxWindow* parent);
   DlgSettings(MainFrame* parent);
   void OnSpin(wxSpinEvent& event);
 
-//  void OnButton(wxCommandEvent& event);
   void OnDefault(wxCommandEvent& event);
   void OnSave(wxCommandEvent& event);
   void OnReload(wxCommandEvent& event);
@@ -129,8 +124,4 @@ public:
   DECLARE_EVENT_TABLE()
 };
 
-
 #endif
-
-
-

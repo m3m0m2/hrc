@@ -2,7 +2,6 @@
 #if !defined HRC_HPP
 #define HRC_HPP
 
-//#include "dyn_vect.hpp"
 #include "defs.hpp"
 
 typedef struct
@@ -54,7 +53,7 @@ public:
   int_vector& rot_flet(int_vector& f,int ip,int iq);
   void init_colors();
   void dump();
-//for serialization
+  //for serialization
   int get_color(int idx);
   void set_color(int idx,int color);
 
@@ -71,7 +70,4 @@ public:
   int info_3Dregions();
 };
 
-//std::ostream& operator<<(std::ostream& out,HRC& hrc);
-
 #endif
-

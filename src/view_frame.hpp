@@ -3,17 +3,12 @@
 
 #include <wx/wx.h>
 #include <wx/glcanvas.h>
-
-//context menu
 #include <wx/event.h>
+#include <wx/grid.h>
 
 #include "defs.hpp"
 #include "hrc.hpp"
 #include "view.hpp"
-//#include "coord_widget.hpp"
-#include "wx/grid.h"
-
-
 
 class ViewFrame : public wxPanel
 {
@@ -26,16 +21,11 @@ class ViewFrame : public wxPanel
     ID_MOVEY=ID_CMDMOVEY+(3*ID_DELTA)
   };
 
-
   int m_n,m_l; //face (not assigned) coordinates
   int m_viewdim;
-//  HRC& m_cube;
-//  int_vector m_view;
 
   View* m_view;
-  ///wxGridBagSizer* m_sizer;
   wxBoxSizer* m_sizer;
-
   wxCheckBox* m_checkaxis;
   wxCheckBox* m_cover;
 
@@ -48,7 +38,6 @@ public:
   void reset_view(wxCommandEvent& ev);
   void zoom(bool bigger);
   void SetPixel(int pixel);
-
 
 private:
   void OnIdle(wxIdleEvent&);
@@ -65,14 +54,7 @@ private:
   void OnContext(wxContextMenuEvent& event);
   void OnMenu(wxCommandEvent& ev);
 
-
-/*	void resized(wxSizeEvent& evt);
-	int getWidth();
-	int getHeight();
-*/
-
-	DECLARE_EVENT_TABLE()
+  DECLARE_EVENT_TABLE()
 };
 
 #endif
-

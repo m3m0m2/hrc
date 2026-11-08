@@ -3,11 +3,6 @@
 
 #include "arch.h"
 
-#if defined OS_WINDOWS
-//#include <windows.h>
-//#define GLUT_DISABLE_ATEXIT_HACK
-#endif
-
 // include OpenGL
 #ifdef __WXMAC__
 #include "OpenGL/glu.h"
@@ -39,11 +34,6 @@
   #include "icon32.xpm"
 #endif
 
-#if 0
-BEGIN_DECLARE_EVENT_TYPES()
-DECLARE_EVENT_TYPE(wxEVT_CUBE_ROTATION,7654)
-END_DECLARE_EVENT_TYPES()
-#endif
 extern const wxEventType EVT_CUBE_ROTATION;
 extern const wxEventType EVT_CUBE_RESTART;
 extern const wxEventType EVT_CUBE_SHUFFLE;
@@ -52,20 +42,15 @@ extern const wxEventType EVT_VIEW_CLOSE;
 extern const wxEventType EVT_VIEW_MOVEX;
 extern const wxEventType EVT_VIEW_MOVEY;
 
-//DEFINE_EVENT_TYPE(wxEVT_CUBE_ROTATION)
-
-
 typedef std::vector<int> int_vector;
 typedef std::vector<float> float_vector;
 typedef std::vector<double> double_vector;
-
 
 /* defined in global.cpp */
 void dump(int_vector& v);
 
 //this need libglut for now!
 void drawText(GLfloat x,GLfloat y,GLfloat z,const char* text,float scale=0.1);
-
 
 class Colors
 {
@@ -89,9 +74,6 @@ public:
 
 extern Colors global_colors;
 extern Config* global_cfg;
-
 extern wxString hrc_version;
 
-
 #endif
-

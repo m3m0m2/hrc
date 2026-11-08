@@ -1,21 +1,11 @@
 #if ! defined MAIN_FRAME_HPP
 #define MAIN_FRAME_HPP
 
-//#include "wx/wxprec.h"
-
 #include <wx/app.h>
 #include <wx/frame.h>
 #include <wx/panel.h>
-
-//#include "coord_widget.hpp"
-#include "rot_widget.hpp"
-#include "hrc.hpp"
-#include "view.hpp"
-#include "view_frame.hpp"
-
-#include "dialog.hpp"
-#include "config.hpp"
-
+#include <wx/scrolwin.h>
+#include <wx/event.h>
 //for FileDialog
 #include <wx/filedlg.h>
 #include <wx/filename.h>
@@ -24,24 +14,23 @@
 #include <iostream>
 #include <fstream>
 
-//static const int ID_TIMER=1;
-#include <wx/scrolwin.h>
-#include <wx/event.h>
+#include "rot_widget.hpp"
+#include "hrc.hpp"
+#include "view.hpp"
+#include "view_frame.hpp"
+
+#include "dialog.hpp"
+#include "config.hpp"
+
 class MainFrame;
 class ScrolledWindow: public wxScrolledWindow
 {
     wxWindow* m_parent;
 
     void OnScrollRefresh(wxScrollWinEvent& e);
-//    void OnScrollRefresh(wxScrollEvent& e);
-
     void OnEraseBackground(wxEraseEvent& event);
     void OnMouse(wxMouseEvent& event);
-//  Refresh();
-//  wxPaintEvent e;
-//  render( e);
-//  virtual void OnDraw(wxDC& dc);
-void keyPressed(wxKeyEvent& event);
+    void keyPressed(wxKeyEvent& event);
 public:
     ScrolledWindow(wxWindow* parent);
 private:
@@ -64,11 +53,8 @@ class MainFrame: public wxFrame
   wxTimer m_shuf_timer; //shuffle timer
   float m_anim_dangle;  //animation
   int m_anim_dt;      //animation time
-//  int m_shuf_dt;      //animation time
 
   int m_ncols;
-//  int m_nrows;
-//  int m_idxview;
 
   ScrolledWindow* m_container;   //container for views
   wxGridBagSizer* m_contsizer;
@@ -99,7 +85,6 @@ class MainFrame: public wxFrame
   void rotate(wxCommandEvent& ev);
   void restart(wxCommandEvent& ev);
   void shuffle(wxCommandEvent& ev);
-  //MainFrame(const wxString& title);
   void new_cube(int n,int l);
   void new_board();
 
@@ -129,6 +114,4 @@ private:
   DECLARE_EVENT_TABLE()
 };
 
-
 #endif
-

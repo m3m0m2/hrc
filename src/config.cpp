@@ -1,10 +1,6 @@
-//#include "wx/wxprec.h"
-
-
 #include "config.hpp"
 
 #include <wx/wx.h>
-//#include <wx/app.h>
 //for FileDialog
 #include <wx/filedlg.h>
 #include <wx/filename.h>
@@ -13,46 +9,24 @@
 #include <wx/wizard.h>
 #include <wx/sizer.h>
 #include <wx/stattext.h>
-//    #include "wx/frame.h"
-    #include "wx/stattext.h"
-    #include "wx/log.h"
-    #include "wx/app.h"
-    #include "wx/checkbox.h"
-    #include "wx/checklst.h"
-    #include "wx/msgdlg.h"
-    #include "wx/radiobox.h"
-
-
+#include <wx/stattext.h>
+#include <wx/log.h>
+#include <wx/app.h>
+#include <wx/checkbox.h>
+#include <wx/checklst.h>
+#include <wx/msgdlg.h>
+#include <wx/radiobox.h>
 
 //file io
 #include <iostream>
 #include <fstream>
 
-//#include "arch.h"
-//#if defined OS_LINUX
 #include "macaddr.c"
-//#error "cannot compile for this platform"
-
 #include "wiztest.xpm"
-//#include "wiztest2.xpm"
-
 
 // xxd -i
 #include "license.h"  /* defines license_txt */
 
-//#include "socket.hpp"  /* defines license_txt */
-
-
-
-
-#if 0
-class MyApp: public wxApp
-{
-    virtual bool OnInit();
-};
-
-IMPLEMENT_APP(MyApp)
-#endif
 
 //////////// classes
 class InstallWizard: public wxWizard
@@ -63,21 +37,6 @@ public:
 private:
   wxWizardPageSimple* m_page1;
 };
-
-#if 0
-class Config
-{
-  wxConfig* m_cfg;
-  bool m_hasconf;
-  bool valid_id(wxString& s);
-public:
-  Config();
-  bool has_conf();
-  wxString get_id();
-
-private:
-};
-#endif
 
 //implementation
 class Page2 : public wxWizardPageSimple
@@ -96,7 +55,6 @@ public:
     wxFont font(pointSize,wxFONTFAMILY_MODERN,wxFONTSTYLE_NORMAL,wxFONTWEIGHT_NORMAL);
     txt->SetFont(font);
     txt->SetInsertionPoint(0);
-//    txt->SetDefaultStyle(wxTextAttr(
     m_checkbox=new wxCheckBox(this,wxID_ANY,_T("I accept the license"));
     mainSizer->Add(txt,1,wxALL,5);
     mainSizer->Add(m_checkbox,0, // no vertical stretching
@@ -128,10 +86,8 @@ public:
   Page3(wxWizard* parent,Config* cfg): wxWizardPageSimple(parent)
   {
     int i;
-//    wxBoxSizer* mainSizer=new wxBoxSizer(wxVERTICAL);
     m_cfg=cfg;
     wxBoxSizer* mainSizer=new wxBoxSizer(wxHORIZONTAL);
-    //wxTextCtrl* txt=new wxTextCtrl(this,wxID_ANY,_(""),wxDefaultPosition, wxSize(500,300),wxTE_READONLY|wxTE_MULTILINE|wxHSCROLL);
 
     wxStaticText *text = new wxStaticText(this, wxID_ANY,
                          _T("Activation user:"));
@@ -174,7 +130,6 @@ public:
     }
   }
 private:
-//  wxString m_key;
   Config* m_cfg;
   wxTextCtrl* m_user;
   DECLARE_EVENT_TABLE()
@@ -183,8 +138,6 @@ private:
 BEGIN_EVENT_TABLE(Page3,wxWizardPageSimple)
   EVT_WIZARD_PAGE_CHANGING(wxID_ANY,Page3::OnPageChanging)
 END_EVENT_TABLE()
-
-
 
 
 InstallWizard::InstallWizard(Config* cfg)
@@ -217,57 +170,17 @@ InstallWizard::InstallWizard(Config* cfg)
    GetPageAreaSizer()->Add(m_page1);
 }
 
-
-
-
-
-//BEGIN_EVENT_TABLE(MainFrame, wxFrame)
-//END_EVENT_TABLE()
-
-#if 0
-bool MyApp::OnInit()
-{
-  if(!wxApp::OnInit())
-    return false;
-  wxString title=_T("HRC");
-
-  Config* cfg=new Config();
-  std::cout<<"config done\n";
-  cfg->get_id();
-//  exit(0);
-  return false; //exit
-//  return true;
-}
-#endif
-
 Config::Config()
 {
   m_reg=false;
   m_cfg=new wxConfig(_("hrc_cfg"));
-//  m_hasconf=false;
-
-//  std::cout<<"m_cfg="<<m_cfg<<"\n";
-
-//  if(m_cfg==NULL) return;
   wxString key;
-//  wxString id;
-//  id=get_id();
-
-  //if(! m_cfg->Read(_("key"),&key))
   if(! m_cfg->Read(_("/App/key"),&key))
   {
-// std::cout<<"dbg1 key="<<key.mb_str()<<"\n";
-    //InstallWizard wiz=InstallWizard();
-//    InstallWizard wiz();
-
     InstallWizard wiz(this);
     wiz.RunWizard(wiz.GetFirstPage());
-//    wiz->ShowPage(wiz->GetFirstPage());
-//    wiz->Show(true);
   }
-//  m_hasconf=true;
   if(match())m_reg=true;
-//  std::cout<<"key="<<key.mb_str()<<"\n";
   else if(has_conf() && !m_reg)
   {
     wxMessageBox(_T("Error: Invalid license. You must buy a valid license\n")
@@ -276,6 +189,7 @@ Config::Config()
     exit(1);
   }
 }
+
 bool Config::match()
 {
   wxString key;
@@ -312,6 +226,7 @@ bool Config::match()
 
   return encoded==key;
 }
+
 void Config::set_code(wxString& code)
 {
   m_reg=true;
@@ -319,17 +234,16 @@ void Config::set_code(wxString& code)
   m_cfg->Flush();
 }
 
-
 bool Config::has_conf()
 {
   wxString key;
   return (m_cfg->Read(_("/App/key"),&key));
 }
+
 bool Config::is_reg()
 {
   return m_reg;
 }
-
 
 bool Config::valid_id(wxString& s)
 {
@@ -349,16 +263,17 @@ bool Config::valid_id(wxString& s)
   }
   return valid;
 }
+
 wxConfig* Config::get_cfg()
 {
   return m_cfg;
 }
+
 wxString Config::get_id()
 {
   int i;
   wxString r;
   unsigned char* mac=::get_id();
-//  std::cout<<"mac="<<mac<<"\n";
   unsigned int val;
   unsigned char c;
   unsigned char mask;
@@ -370,16 +285,9 @@ wxString Config::get_id()
     if((mask&1)==0)val=val>>4;
     if(val<10)c=val+'0';
     else c=val+'a'-10;
-//std::cout<<"i="<<i<<" val="<<val<<" c="<<c<<"\n";
     r+=c;
   }
   valid_id(r);
-//  std::cout<<"ret mac="<<std::string(r.mb_str())<<"\n";
-//  std::cout<<"ret mac="<<r.mb_str()<<"\n";
-
-  //TODO: swaps some digits
 
   return r;
 }
-
-

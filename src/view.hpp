@@ -4,8 +4,6 @@
 #include <wx/wx.h>
 #include <wx/glcanvas.h>
 
-
-
 #include "hrc.hpp"
 #include "defs.hpp"
 
@@ -51,7 +49,6 @@ public:
   void SetPixel(int pixel);
 
   void zoom(bool bigger);
- // void OnContext(wxContextMenuEvent& event);
 
   void resized(wxSizeEvent& evt);
 
@@ -76,4 +73,3 @@ public:
 };
 
 #endif
-
