@@ -28,10 +28,10 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
   wxGridBagSizer* sizer = new wxGridBagSizer();
 
   wxStaticText* label_rot=new wxStaticText(this,-1,_T("Rotate "));
-  sizer->Add(label_rot,wxGBPosition(0,0),wxGBSpan(1,1));
+  sizer->Add(label_rot,wxGBPosition(0,0),wxGBSpan(1,1),wxALIGN_CENTER_VERTICAL);
 
-  wxStaticText* label_from=new wxStaticText(this,-1,_T("from:"));
-  sizer->Add(label_from,wxGBPosition(0,1),wxGBSpan(1,1),wxALIGN_RIGHT);
+  wxStaticText* label_from=new wxStaticText(this,-1,_T("from: "));
+  sizer->Add(label_from,wxGBPosition(0,1),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
   m_combo_from= new Combo(this,ID_COMBO_FROM);
   for(i=0;i<m_n;i++)
   {
@@ -40,8 +40,8 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
   m_combo_from->SetSelection(0);
   sizer->Add(m_combo_from,wxGBPosition(0,2),wxGBSpan(1,1));
 
-  wxStaticText* label_to=new wxStaticText(this,-1,_T("to:"));
-  sizer->Add(label_to,wxGBPosition(0,3),wxGBSpan(1,1),wxALIGN_RIGHT);
+  wxStaticText* label_to=new wxStaticText(this,-1,_T("to: "));
+  sizer->Add(label_to,wxGBPosition(0,3),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
   m_combo_to= new Combo(this,ID_COMBO_TO);
   for(i=1;i<m_n;i++)
   {
@@ -56,9 +56,9 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
     wxStaticText* label=new wxStaticText(this,-1,x_i,wxDefaultPosition,wxDefaultSize);
     sizer->Add(label,wxGBPosition(1,i+1),wxGBSpan(1,1),wxALIGN_CENTER);
   }
-  wxStaticText* label_cut=new wxStaticText(this,-1,_T("cut:"));
+  wxStaticText* label_cut=new wxStaticText(this,-1,_T("Cut: "));
   label_cut->SetToolTip(_T("Cut the subspace to rotate here"));
-  sizer->Add(label_cut,wxGBPosition(2,0),wxGBSpan(1,1));
+  sizer->Add(label_cut,wxGBPosition(2,0),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
   for(i=0;i<m_n;i++)
   {
     Combo* combo= new Combo(this,ID_CUT+i);
@@ -70,9 +70,9 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
     sizer->Add(combo,wxGBPosition(2,i+1),wxGBSpan(1,1));
     m_cut_combos.push_back(combo);
   }
-  wxStaticText* label_wise=new wxStaticText(this,-1,_T("wise:"));
+  wxStaticText* label_wise=new wxStaticText(this,-1,_T("Wise: "));
   label_wise->SetToolTip(_T("Direction of the subspace to rotate respect to the cut (+ is after the cut, - is before)"));
-  sizer->Add(label_wise,wxGBPosition(3,0),wxGBSpan(1,1));
+  sizer->Add(label_wise,wxGBPosition(3,0),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
   for(i=0;i<m_n;i++)
   {
     Combo* combo= new Combo(this,-1);
@@ -101,9 +101,9 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
   brsizer->Add(m_btn_shuffle);
 
   wxBoxSizer *barsizer = new wxBoxSizer( wxHORIZONTAL );
-  barsizer->Add(sizer,0,wxLEFT|wxBOTTOM|wxALIGN_LEFT,15);
+  barsizer->Add(sizer,0,wxLEFT|wxBOTTOM,15);
   barsizer->Add(10,10,1,wxEXPAND);
-  barsizer->Add(brsizer,0,wxRIGHT|wxBOTTOM|wxALIGN_RIGHT|wxALIGN_BOTTOM,15);
+  barsizer->Add(brsizer,0,wxRIGHT|wxBOTTOM|wxALIGN_BOTTOM,15);
 
   SetSizer(barsizer);
   barsizer->SetSizeHints(this);

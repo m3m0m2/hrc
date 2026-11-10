@@ -327,7 +327,7 @@ void MainFrame::new_board()
     m_rw->Destroy();
   }else
   {
-    m_sizer->Add(new_rw,0,wxEXPAND|wxALIGN_BOTTOM);
+    m_sizer->Add(new_rw,0,wxEXPAND);
   }
   m_rw=new_rw;
   m_rot=m_rw->get_rot();

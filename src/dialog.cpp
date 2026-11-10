@@ -237,7 +237,7 @@ DlgColors::DlgColors(wxWindow* parent):
 
   if(scroly>maxy)scroly=maxy;
   scrol->SetVirtualSize(scrolx,scroly);
-  hsizer->Add(scrol,1,wxEXPAND|wxALL|wxALIGN_CENTER);
+  hsizer->Add(scrol,1,wxEXPAND);
   hsizer->Add(10,10);
   hsizer->Add(rsizer,0,wxALL|wxALIGN_CENTER);
   SetSizer(hsizer);
