@@ -32,7 +32,7 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
 
   wxStaticText* label_from=new wxStaticText(this,-1,_T("from: "));
   sizer->Add(label_from,wxGBPosition(0,1),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
-  m_combo_from= new Combo(this,ID_COMBO_FROM);
+  m_combo_from = new Combo(this,ID_COMBO_FROM);
   for(i=0;i<m_n;i++)
   {
     m_combo_from->Append(wxString::Format(_T("x%d"),i+1));
@@ -42,7 +42,7 @@ RotWidget::RotWidget(wxWindow* parent,int n,int l):
 
   wxStaticText* label_to=new wxStaticText(this,-1,_T("to: "));
   sizer->Add(label_to,wxGBPosition(0,3),wxGBSpan(1,1),wxALIGN_RIGHT|wxALIGN_CENTER_VERTICAL);
-  m_combo_to= new Combo(this,ID_COMBO_TO);
+  m_combo_to = new Combo(this,ID_COMBO_TO);
   for(i=1;i<m_n;i++)
   {
     m_combo_to->Append(wxString::Format(_T("x%d"),i+1));

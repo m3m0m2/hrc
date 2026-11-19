@@ -278,7 +278,7 @@ void View::prepare3DViewport(int topleft_x, int topleft_y, int bottomrigth_x, in
     /*
      *  Inits the OpenGL viewport for drawing in 3D.
      */
-  glDisable(GL_CULL_FACE);
+    glDisable(GL_CULL_FACE);
     glEnable(GL_DEPTH_TEST); // Enables Depth Testing
     glDepthFunc(GL_LEQUAL); // The Type Of Depth Testing To Do
     //        glDepthFunc(GL_ALWAYS); // The Type Of Depth Testing To Do
@@ -297,7 +297,7 @@ void View::prepare3DViewport(int topleft_x, int topleft_y, int bottomrigth_x, in
 
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-   glLineWidth(1.8);
+    glLineWidth(1.8);
 }
 
 void View::drawAxis(bool d)
