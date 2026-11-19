@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: © 2009-2026 Mauro Meneghin
+// SPDX-License-Identifier: MIT
+
 #include "defs.hpp"
 
 const wxEventType EVT_CUBE_ROTATION = wxNewEventType();

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: © 2009-2026 Mauro Meneghin
+// SPDX-License-Identifier: MIT
+
 #if ! defined MAIN_FRAME_HPP
 #define MAIN_FRAME_HPP
 

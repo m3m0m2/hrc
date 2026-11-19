@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: © 2009-2026 Mauro Meneghin
+// SPDX-License-Identifier: MIT
+
 /* Hyper Rubik Cube */
 #if !defined HRC_HPP
 #define HRC_HPP
