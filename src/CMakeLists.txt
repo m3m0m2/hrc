@@ -17,6 +17,6 @@ include_directories(
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(${app} ${src})
+add_executable(${app} app.cpp ${src})
 target_compile_definitions(${app} PRIVATE ${wxWidgets_DEFINITIONS} "$<$<CONFIG:DEBUG>:${wxWidgets_DEFINITIONS_DEBUG}>")
 target_link_libraries(${app} PRIVATE ${wxWidgets_LIBRARIES} ${GLUT_LIBRARIES} ${OPENGL_LIBRARIES})
