@@ -511,14 +511,15 @@ EVT_BUTTON(wxID_REVERT, DlgSettings::OnReload)
 EVT_BUTTON(wxID_SAVE, DlgSettings::OnSave)
 END_EVENT_TABLE()
 
-DlgAbout::DlgAbout(wxWindow* parent):wxDialog((wxWindow*)parent,-1,_("Settings"),wxDefaultPosition)
+DlgAbout::DlgAbout(wxWindow* parent):wxDialog((wxWindow*)parent,-1,_("About"),wxDefaultPosition)
 {
-    wxString str=_("Hyper Rubik Cube ")+hrc_version+_("\nA game of Rubik Cube with 3 or more dimensions.\n")+
-               _("Developer: Mauro Meneghin mm@g1ld0.it\n");
+    wxString str=_("Hyper Rubik Cube version ")+hrc_version+_("\nA Rubik Cube game in 4 dimensions.\n")+
+               _("© 2009-2026 Mauro Meneghin\nMIT License\n");
     wxSizer* sizer=new wxBoxSizer(wxVERTICAL);
     int flag=wxRIGHT|wxLEFT|wxCENTER;
     sizer->Add( new wxStaticText(this,wxID_ANY,str),0,flag|wxTOP,10);
-    str=_("http://g1ld0.is-a-geek.net/hrc");
+    //str=_("http://g1ld0.is-a-geek.net/hrc");
+    str=_("https://github.com/m3m0m2/hrc");
     sizer->Add( new wxHyperlinkCtrl(this,wxID_ANY,str,str),0,flag,10);
     sizer->Add(new wxButton(this,wxID_OK),0,flag|wxTOP|wxBOTTOM,10);
     SetSizer(sizer);
