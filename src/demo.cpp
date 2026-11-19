@@ -1,26 +1,29 @@
-//#include "wx/wxprec.h"
+// SPDX-FileCopyrightText: © 2009-2026 Mauro Meneghin
+// SPDX-License-Identifier: MIT
 
+#include <wx/wxprec.h>
+#include <wx/timer.h>
 #include <wx/app.h>
 #include <wx/frame.h>
 #include <wx/panel.h>
-
-//file io
 #include <iostream>
-#include <fstream>
 
-//static const int ID_TIMER=1;
+#include "hrc.hpp"
 
-class MyApp: public wxApp
+class DemoApp: public wxApp
 {
     virtual bool OnInit();
 };
 
-class MainFrame: public wxFrame
+class DemoMainFrame: public wxFrame
 {
   enum
   {
     ID_TIMER,ID_TIMER2
   };
+
+  HRC* m_hrc;
+  Rotation* m_rot;
 
   wxTimer m_timer;
   int m_anim_dt;      //animation time
@@ -30,40 +33,41 @@ class MainFrame: public wxFrame
   void OnExit(wxCommandEvent& ev);
 
 public:
-  //void rotate(wxCommandEvent& ev);
+  void rotate(wxCommandEvent& ev);
   void shuffle(wxCommandEvent& ev);
-  MainFrame(const wxString& title);
+  DemoMainFrame(const wxString& title);
 
 private:
   DECLARE_EVENT_TABLE()
 };
 
-IMPLEMENT_APP(MyApp)
+IMPLEMENT_APP(DemoApp)
 
-BEGIN_EVENT_TABLE(MainFrame, wxFrame)
-  EVT_TIMER(ID_TIMER,MainFrame::rot_animation)
-  EVT_MENU(wxID_EXIT,MainFrame::OnExit)
+BEGIN_EVENT_TABLE(DemoMainFrame, wxFrame)
+  EVT_TIMER(ID_TIMER,DemoMainFrame::rot_animation)
+  EVT_MENU(wxID_EXIT,DemoMainFrame::OnExit)
 END_EVENT_TABLE()
 
-bool MyApp::OnInit()
+bool DemoApp::OnInit()
 {
   if(!wxApp::OnInit())
     return false;
   wxString title=_T("HRC");
 
-  MainFrame* frame=new MainFrame(title);
+  DemoMainFrame* frame=new DemoMainFrame(title);
   frame->Show();
   return true;
 }
 
-void MainFrame::OnExit(wxCommandEvent& ev)
+void DemoMainFrame::OnExit(wxCommandEvent& ev)
 {
   Close(true);
 }
 
-void MainFrame::rot_animation(wxTimerEvent& ev)
+void DemoMainFrame::rot_animation(wxTimerEvent& ev)
 {
   int i;
+  int m_anim_dangle = 20;
   m_rot->m_angle+=m_anim_dangle;
   if(m_rot->m_angle>=89.9)
   {
@@ -72,19 +76,18 @@ void MainFrame::rot_animation(wxTimerEvent& ev)
     m_rot->m_angle=0.0;
   }
 }
-void MainFrame::rotate(wxCommandEvent& ev)
+void DemoMainFrame::rotate(wxCommandEvent& ev)
 {
-//std::cout<<"MainFrame::rotate\n";
+//std::cout<<"DemoMainFrame::rotate\n";
 ///  m_rot=(Rotation*)ev.GetClientData();
 //  m_rot->dump();
 //  Rotation* rot;
   m_timer.Start(m_anim_dt);
 }
-void MainFrame::shuffle(wxCommandEvent& ev)
+void DemoMainFrame::shuffle(wxCommandEvent& ev)
 {
-  int i;
   wxTimer mytimer(this);
-  for(i=0;i<11;i++)
+  for(int i=0;i<11;i++)
   {
     m_rot->random(m_hrc->m_n,m_hrc->m_l);
     m_rot->dump();
@@ -98,10 +101,7 @@ void MainFrame::shuffle(wxCommandEvent& ev)
 std::cout<<"shuffle\n";
 }
 
-
-
-
-MainFrame::MainFrame(const wxString& title):
+DemoMainFrame::DemoMainFrame(const wxString& title):
               wxFrame(NULL, wxID_ANY, title,
                       wxPoint(0, 50), wxSize(1000,700), //wxDefaultSize,
                       wxDEFAULT_FRAME_STYLE |
@@ -110,6 +110,17 @@ MainFrame::MainFrame(const wxString& title):
                       wxTAB_TRAVERSAL),
 	      m_timer(this,ID_TIMER)
 {
-
+    int n=3, l=3;
+    m_hrc=new HRC(n, l);
+    int_vector* cut=new int_vector;
+    cut->reserve(n);
+    int_vector* dir=new int_vector;
+    dir->reserve(n);
+    for(int i=0;i<n;i++)
+    {
+        cut->push_back(0);
+        dir->push_back(0);
+    }
+    m_rot=new Rotation(0, 0, *cut, *dir);
+    m_rot->m_angle=0.0;
 }
-
