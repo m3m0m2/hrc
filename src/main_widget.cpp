@@ -495,7 +495,7 @@ MainFrame::MainFrame() :                                            // const wxS
     cube_menu->Append(wxID_NEW, _("&New\tCtrl-N"));
     cube_menu->Append(wxID_SAVE, _("&Save as\tCtrl-S"));
     cube_menu->Append(wxID_OPEN, _("&Open\tCtrl-O"));
-    cube_menu->Append(ID_CubeInfo, _("Info..."));
+    cube_menu->Append(ID_CubeInfo, _("Info...\tAlt-I"));
     cube_menu->AppendSeparator();
     cube_menu->Append(wxID_EXIT, _("E&xit\tCtrl-X"));
     wxMenu* view_menu = new wxMenu;

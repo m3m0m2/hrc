@@ -152,6 +152,7 @@ void View::keyPressed(wxKeyEvent& event)
     }
     else
     {
+        event.Skip();
         return;
     }
 
@@ -174,7 +175,9 @@ void View::keyPressed(wxKeyEvent& event)
     Refresh();
 }
 
-void View::keyReleased(wxKeyEvent& event) {}
+void View::keyReleased(wxKeyEvent& event) {
+    event.Skip();
+}
 
 void View::set_rot(Rotation* rot)
 {
