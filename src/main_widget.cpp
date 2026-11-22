@@ -484,8 +484,8 @@ MainFrame::MainFrame() :                                            // const wxS
                                      wxCLIP_CHILDREN | wxWANTS_CHARS),
                          m_hrc(NULL), m_rot_timer(this, ID_ROT_TIMER), m_shuf_timer(this, ID_SHUF_TIMER)
 {
-    m_anim_dangle = 10; // animation
-    m_anim_dt = 200;    // animation time
+    m_anim_dangle = 6;  // animation
+    m_anim_dt = 120;    // animation time
     load_settings();
     init();
     SetIcon(wxIcon(icon_xpm));
