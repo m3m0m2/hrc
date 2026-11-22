@@ -85,16 +85,16 @@ RotWidget::RotWidget(wxWindow* parent, int n, int l) : m_n(n), m_l(l), wxPanel(p
     }
     reset_combo();
 
-    m_btn_rot = new wxButton(this, ID_ROT, _T("rot"));
-    m_btn_inv = new wxButton(this, ID_INV, _T("inv"));
+    m_btn_rot = new wxButton(this, ID_ROT, _T("Rotate"));
+    m_btn_inv = new wxButton(this, ID_INV, _T("Inv. Rotate"));
     m_btn_rot->SetToolTip(_T("Direct Rotation (from->to)"));
     m_btn_inv->SetToolTip(_T("Inverse Rotation (to->from)"));
-    sizer->Add(m_btn_inv, wxGBPosition(2, m_n + 2), wxGBSpan(1, 1));
-    sizer->Add(m_btn_rot, wxGBPosition(3, m_n + 2), wxGBSpan(1, 1));
+    sizer->Add(m_btn_rot, wxGBPosition(2, m_n + 2), wxGBSpan(1, 1));
+    sizer->Add(m_btn_inv, wxGBPosition(3, m_n + 2), wxGBSpan(1, 1));
 
     wxBoxSizer* brsizer = new wxBoxSizer(wxVERTICAL);
-    m_btn_restart = new wxButton(this, ID_RESTART, _T("restart"));
-    m_btn_shuffle = new wxButton(this, ID_SHUFFLE, _T("shuffle"));
+    m_btn_restart = new wxButton(this, ID_RESTART, _T("Restart"));
+    m_btn_shuffle = new wxButton(this, ID_SHUFFLE, _T("Shuffle"));
     m_btn_restart->SetToolTip(_T("Restart from Solved Cube"));
     m_btn_shuffle->SetToolTip(_T("Random Shuffle"));
 
