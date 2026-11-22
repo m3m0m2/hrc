@@ -107,9 +107,9 @@ void View::mouseWheelMoved(wxMouseEvent& event)
     int max_translate = (int)(m_pixel * 11);
 
     if (m_translate > (max_translate - 3 * m_pixel))
-        m_translate += event.GetWheelRotation() * m_pixel / 300;
+        m_translate += event.GetWheelRotation() * (double)m_pixel / 300;
     else
-        m_translate += event.GetWheelRotation() * m_pixel / 100;
+        m_translate += event.GetWheelRotation() * (double)m_pixel / 100;
     if (m_translate < min_translate)
         m_translate = min_translate;
     if (m_translate > max_translate)
