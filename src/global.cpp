@@ -181,4 +181,4 @@ void Colors::load()
 
 Config* global_cfg = NULL;
 Colors global_colors;
-wxString hrc_version = _T("0.13");
+wxString hrc_version = _T("0.14");
