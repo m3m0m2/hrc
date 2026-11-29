@@ -20,10 +20,3 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(${app} app.cpp ${src})
 target_compile_definitions(${app} PRIVATE ${wxWidgets_DEFINITIONS} "$<$<CONFIG:DEBUG>:${wxWidgets_DEFINITIONS_DEBUG}>")
 target_link_libraries(${app} PRIVATE ${wxWidgets_LIBRARIES} ${GLUT_LIBRARIES} ${OPENGL_LIBRARIES})
-
-
-# Just a demo animation
-set(app demo)
-add_executable(${app} demo.cpp ${src})
-target_compile_definitions(${app} PRIVATE ${wxWidgets_DEFINITIONS} "$<$<CONFIG:DEBUG>:${wxWidgets_DEFINITIONS_DEBUG}>")
-target_link_libraries(${app} PRIVATE ${wxWidgets_LIBRARIES} ${GLUT_LIBRARIES} ${OPENGL_LIBRARIES})
